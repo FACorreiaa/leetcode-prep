@@ -1,1 +1,5 @@
-# leetcode-prep
+Leetcode prep repo with Golang
+
+
+
+
