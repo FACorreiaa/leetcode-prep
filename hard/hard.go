@@ -1,0 +1,56 @@
+package hard
+
+import "strings"
+
+// ValidNumber LT65 Valid Number
+// TIme complexity O(n)
+// Space complexity O(1)
+
+// ValidNumber TODO
+func ValidNumber(s string) bool {
+	if len(s) == 0 {
+		return false
+	}
+	
+	// Remove leading and trailing whitespaces
+	s = strings.TrimSpace(s)
+	
+	// Remove optional sign
+	if len(s) > 0 && (s[0] == '+' || s[0] == '-') {
+		s = s[1:]
+	}
+	
+	// Flags to track the presence of decimal point and exponent
+	hasDecimalPoint := false
+	hasExponent := false
+	
+	for i := 0; i < len(s); i++ {
+		if s[i] >= '0' && s[i] <= '9' {
+			// Digit, continue validation
+			continue
+		} else if s[i] == '.' {
+			// Check for valid decimal point
+			if hasDecimalPoint || hasExponent {
+				return false // Multiple decimal points or after exponent
+			}
+			hasDecimalPoint = true
+		} else if s[i] == 'e' || s[i] == 'E' {
+			// Check for valid exponent
+			if hasExponent || i == 0 || i == len(s)-1 {
+				return false // Multiple exponents or at the beginning/end
+			}
+			hasExponent = true
+			
+			// Handle optional sign after 'e' or 'E'
+			if i+1 < len(s) && (s[i+1] == '+' || s[i+1] == '-') {
+				i++
+			}
+		} else {
+			// Invalid character
+			return false
+		}
+	}
+	
+	// Check if the string ends with a digit (excluding optional sign)
+	return len(s) > 0 && s[len(s)-1] >= '0' && s[len(s)-1] <= '9'
+}

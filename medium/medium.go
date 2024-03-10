@@ -131,3 +131,40 @@ func helperBTRightSideView(root *easy.TreeNode, targetSum int, path []int, resul
 	helperBTRightSideView(root.Right, targetSum-root.Val, path, result)
 	path = path[:len(path)-1]
 }
+
+// LongestPalindromicSubstring LC5
+// Time complexity O(n^2) we traverse every node
+// Space complexity O(n) we store every node in the queue
+func LongestPalindromicSubstring(s string) string {
+	//If the length of the input string s is less than 2, it means the string itself is a palindrome
+	//(a single character is considered a palindrome), so the function returns the input string.
+	
+	if len(s) < 2 {
+		return s
+	}
+	//The function initializes a 2D boolean array dp where dp[i][j] will be true
+	//if the substring from index i to j in the input string is a palindrome, and false otherwise.
+	
+	dp := make([][]bool, len(s))
+	for i := 0; i < len(s); i++ {
+		dp[i] = make([]bool, len(s))
+	}
+	var result string
+	//The function uses a bottom-up approach to fill the dp matrix. It starts by iterating over the input string from the end (i from len(s)-1 to 0) and then,
+	//for each i, iterates from i to the end of the string (j from i to len(s)).
+	//
+	//The condition (s[i] == s[j]) && ((j-i < 3) || dp[i+1][j-1]) checks if the characters at positions i and j are equal,
+	//and if the substring between i and j is a palindrome. The (j-i < 3) part handles substrings of length 1 or 2, as they are always palindromes.
+	//The dp[i+1][j-1] part checks the palindrome condition for the rest of the substring.
+	//
+	//If the current substring is a palindrome, it updates the result variable if the length of the current palindrome substring is longer than the previously stored result.
+	for i := len(s) - 1; i >= 0; i-- {
+		for j := i; j < len(s); j++ {
+			dp[i][j] = (s[i] == s[j]) && ((j-i < 3) || dp[i+1][j-1])
+			if dp[i][j] && (j-i+1 > len(result)) {
+				result = s[i : j+1]
+			}
+		}
+	}
+	return result
+}

@@ -84,4 +84,8 @@ func main() {
 	fmt.Printf("LT 231: %v\n", easy.IsPowerOfTwo(16))
 	// [1,2,3]
 	fmt.Printf("LT66 Plus One: %v\n", easy.PlusOne([]int{1, 2, 3}))
+	// "babad"
+	fmt.Printf("LT5 Longest Palindromic Substring: %v\n", medium.LongestPalindromicSubstring("babad"))
+	// "bb"
+	fmt.Printf("LT5 Longest Palindromic Substring: %v\n", medium.LongestPalindromicSubstring("cbbd"))
 }
