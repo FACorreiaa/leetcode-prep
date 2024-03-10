@@ -11,19 +11,19 @@ func ValidNumber(s string) bool {
 	if len(s) == 0 {
 		return false
 	}
-	
+
 	// Remove leading and trailing whitespaces
 	s = strings.TrimSpace(s)
-	
+
 	// Remove optional sign
 	if len(s) > 0 && (s[0] == '+' || s[0] == '-') {
 		s = s[1:]
 	}
-	
+
 	// Flags to track the presence of decimal point and exponent
 	hasDecimalPoint := false
 	hasExponent := false
-	
+
 	for i := 0; i < len(s); i++ {
 		if s[i] >= '0' && s[i] <= '9' {
 			// Digit, continue validation
@@ -40,7 +40,7 @@ func ValidNumber(s string) bool {
 				return false // Multiple exponents or at the beginning/end
 			}
 			hasExponent = true
-			
+
 			// Handle optional sign after 'e' or 'E'
 			if i+1 < len(s) && (s[i+1] == '+' || s[i+1] == '-') {
 				i++
@@ -50,7 +50,15 @@ func ValidNumber(s string) bool {
 			return false
 		}
 	}
-	
+
 	// Check if the string ends with a digit (excluding optional sign)
 	return len(s) > 0 && s[len(s)-1] >= '0' && s[len(s)-1] <= '9'
+}
+
+// RegExpMatch LT109 Regular Expression Matching
+// TIme complexity O(n)
+// Space complexity O(1)
+func RegExpMatch(s string, p string) bool {
+
+	return true
 }

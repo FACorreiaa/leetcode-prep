@@ -2,8 +2,9 @@ package main
 
 import (
 	"fmt"
-	
+
 	"github.com/FACorreiaa/leetcode-prep/easy"
+	"github.com/FACorreiaa/leetcode-prep/hard"
 	"github.com/FACorreiaa/leetcode-prep/medium"
 )
 
@@ -88,4 +89,10 @@ func main() {
 	fmt.Printf("LT5 Longest Palindromic Substring: %v\n", medium.LongestPalindromicSubstring("babad"))
 	// "bb"
 	fmt.Printf("LT5 Longest Palindromic Substring: %v\n", medium.LongestPalindromicSubstring("cbbd"))
+	// LT65 Valid number
+	// NOT FINISHED
+	fmt.Printf("LT65 Valid number: %v\n", hard.ValidNumber(" 0.1"))
+	// 100
+	fmt.Printf("LT509 Fibonacci number: %v\n", easy.Fib(100))
+
 }

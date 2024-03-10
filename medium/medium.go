@@ -9,7 +9,7 @@ func MaxProductSubarray(nums []int) int {
 	maxProd := nums[0]
 	minProd := nums[0]
 	result := nums[0]
-	
+
 	for i := 1; i < len(nums); i++ {
 		if nums[i] < 0 {
 			maxProd, minProd = minProd, maxProd
@@ -18,7 +18,7 @@ func MaxProductSubarray(nums []int) int {
 		minProd = min(nums[i], minProd*nums[i])
 		result = max(result, maxProd)
 	}
-	
+
 	return result
 }
 
@@ -59,11 +59,11 @@ func RepeatedDNASequences(s string) []string {
 	if len(s) < 10 {
 		return []string{}
 	}
-	
+
 	seen := make(map[string]bool)
 	repeated := make(map[string]bool)
 	var result []string
-	
+
 	for i := 0; i <= len(s)-10; i++ {
 		sub := s[i : i+10]
 		if seen[sub] {
@@ -71,11 +71,11 @@ func RepeatedDNASequences(s string) []string {
 		}
 		seen[sub] = true
 	}
-	
+
 	for k := range repeated {
 		result = append(result, k)
 	}
-	
+
 	return result
 }
 
@@ -108,11 +108,11 @@ func BTRightSideView(root *easy.TreeNode) []int {
 // Time complexity O(n) we traverse every node in the tree
 // Space complexity O(n) recursive stack
 func PathSumII(root *easy.TreeNode, targetSum int) [][]int {
-	
+
 	if root == nil {
 		return [][]int{}
 	}
-	
+
 	var result [][]int
 	var path []int
 	helperBTRightSideView(root, targetSum, path, &result)
@@ -138,13 +138,13 @@ func helperBTRightSideView(root *easy.TreeNode, targetSum int, path []int, resul
 func LongestPalindromicSubstring(s string) string {
 	//If the length of the input string s is less than 2, it means the string itself is a palindrome
 	//(a single character is considered a palindrome), so the function returns the input string.
-	
+
 	if len(s) < 2 {
 		return s
 	}
 	//The function initializes a 2D boolean array dp where dp[i][j] will be true
 	//if the substring from index i to j in the input string is a palindrome, and false otherwise.
-	
+
 	dp := make([][]bool, len(s))
 	for i := 0; i < len(s); i++ {
 		dp[i] = make([]bool, len(s))
@@ -167,4 +167,28 @@ func LongestPalindromicSubstring(s string) string {
 		}
 	}
 	return result
+}
+
+// ValidSudoku LT36 Valid Sudoku
+// Time complexity O(n^2) we traverse every node
+// Space complexity O(n) we store every node in the queue
+func ValidSudoku(board [][]byte) bool {
+	if len(board) != 9 || len(board[0]) != 9 {
+		return false
+	}
+	for i := 0; i < 9; i++ {
+		var row, col, box [9]bool
+		for j := 0; j < 9; j++ {
+			if board[i][j] == '.' {
+				continue
+			}
+			if row[board[i][j]-'1'] || col[board[j][i]-'1'] || box[(i/3)*3+j/3] {
+				return false
+			}
+			row[board[i][j]-'1'] = true
+			col[board[j][i]-'1'] = true
+			box[(i/3)*3+j/3] = true
+		}
+	}
+	return true
 }

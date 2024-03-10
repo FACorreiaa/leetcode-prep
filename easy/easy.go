@@ -203,3 +203,17 @@ func PlusOne(digits []int) []int {
 	digits = append([]int{1}, digits...)
 	return digits
 }
+
+// Fib LT509 Fibonacci number
+// Time Complexity O(n)
+// Space Complexity O(n)
+func Fib(n int) int {
+	if n < 2 {
+		return n
+	}
+	a, b := 0, 1
+	for i := 2; i <= n; i++ {
+		a, b = b, a+b
+	}
+	return b
+}
