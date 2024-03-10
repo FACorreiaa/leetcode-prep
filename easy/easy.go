@@ -1,6 +1,9 @@
 package easy
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
 // leetcode 101 symmetric tree
 
@@ -216,4 +219,24 @@ func Fib(n int) int {
 		a, b = b, a+b
 	}
 	return b
+}
+
+// LT257 Binary Tree Paths
+func BinaryTreePaths(root *TreeNode) []string {
+	if root == nil {
+		return []string{}
+	}
+	if root.Left == nil && root.Right == nil {
+		return []string{strconv.Itoa(root.Val)}
+	}
+	left := BinaryTreePaths(root.Left)
+	right := BinaryTreePaths(root.Right)
+	var res []string
+	for _, l := range left {
+		res = append(res, strconv.Itoa(root.Val)+"->"+l)
+	}
+	for _, r := range right {
+		res = append(res, strconv.Itoa(root.Val)+"->"+r)
+	}
+	return res
 }

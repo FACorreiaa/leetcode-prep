@@ -94,5 +94,7 @@ func main() {
 	fmt.Printf("LT65 Valid number: %v\n", hard.ValidNumber(" 0.1"))
 	// 100
 	fmt.Printf("LT509 Fibonacci number: %v\n", easy.Fib(100))
+	// [1,2,3,nil,5]
+	fmt.Printf("LT 257 Binary Tree Paths: %v\n", easy.BinaryTreePaths(&easy.TreeNode{1, &easy.TreeNode{2, &easy.TreeNode{3, nil, nil}, nil}, &easy.TreeNode{5, nil, nil}}))
 
 }
