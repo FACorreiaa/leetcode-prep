@@ -221,7 +221,9 @@ func Fib(n int) int {
 	return b
 }
 
-// LT257 Binary Tree Paths
+// BinaryTreePaths LT257 Binary Tree Paths
+// Time Complexity O(n) we go over every node
+// Space Complexity O(n) we go over every node
 func BinaryTreePaths(root *TreeNode) []string {
 	if root == nil {
 		return []string{}
@@ -237,6 +239,108 @@ func BinaryTreePaths(root *TreeNode) []string {
 	}
 	for _, r := range right {
 		res = append(res, strconv.Itoa(root.Val)+"->"+r)
+	}
+	return res
+}
+
+// TwoSum LT01 Two Sum
+// Time Complexity O(n)
+// Space Complexity O(n)
+func TwoSum(nums []int, target int) []int {
+	m := make(map[int]int)
+	for i, v := range nums {
+		if j, ok := m[target-v]; ok {
+			return []int{j, i}
+		}
+		m[v] = i
+	}
+	return nil
+}
+
+// ValidParentheses Lt20 Valid Parentheses
+// Time Complexity O(n)
+// Space Complexity O(n)
+func ValidParentheses(s string) bool {
+	var stack []rune
+	m := map[rune]rune{
+		')': '(',
+		'}': '{',
+		']': '[',
+	}
+	for _, v := range s {
+		if _, ok := m[v]; !ok {
+			stack = append(stack, v)
+		} else if len(stack) == 0 || m[v] != stack[len(stack)-1] {
+			return false
+		} else {
+			stack = stack[:len(stack)-1]
+		}
+	}
+	return len(stack) == 0
+}
+
+// IntersectTwoArrays LT349 Intersection of two arrays
+// Time Complexity O(n)
+// Space Complexity O(n)
+func IntersectTwoArrays(nums1 []int, nums2 []int) []int {
+	m := make(map[int]int)
+	for _, v := range nums1 {
+		m[v]++
+	}
+	var res []int
+	for _, v := range nums2 {
+		if m[v] > 0 {
+			res = append(res, v)
+			m[v]--
+		}
+	}
+	return res
+}
+
+// LongestCommonPrefix LT14 Longest Common Prefix
+// Time Complexity O(n)
+// Space Complexity O(n)
+func LongestCommonPrefix(strs []string) string {
+	if len(strs) == 0 {
+		return ""
+	}
+	for i := 0; i < len(strs[0]); i++ {
+		for j := 1; j < len(strs); j++ {
+			if i == len(strs[j]) || strs[0][i] != strs[j][i] {
+				return strs[0][:i]
+			}
+		}
+	}
+	return strs[0]
+}
+
+// ReverseString LT344 Reverse String
+// Time Complexity O(n)
+// Space Complexity O(1)
+func ReverseString(s []byte) {
+	for i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {
+		s[i], s[j] = s[j], s[i]
+	}
+}
+
+// MaxOddBinaryNumber LT1734 Max Odd Number in a String
+// Time complexity O(n) we go over every character
+// Space complexity O(1) constant
+func MaxOddBinaryNumber(s string) string {
+	if len(s)%2 == 0 {
+		return ""
+	}
+	var res string
+	for i := 0; i < len(s); i += 2 {
+		if i == len(s)-1 {
+			res += string(s[i])
+			break
+		}
+		if s[i] < s[i+1] {
+			res += string(s[i+1])
+		} else {
+			res += string(s[i])
+		}
 	}
 	return res
 }

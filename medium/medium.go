@@ -1,6 +1,10 @@
 package medium
 
-import "github.com/FACorreiaa/leetcode-prep/easy"
+import (
+	"sort"
+
+	"github.com/FACorreiaa/leetcode-prep/easy"
+)
 
 // MaxProductSubarray LT 152 Maximum Product Subarray
 // Time Complexity O(n) one for loop
@@ -188,6 +192,131 @@ func ValidSudoku(board [][]byte) bool {
 			row[board[i][j]-'1'] = true
 			col[board[j][i]-'1'] = true
 			box[(i/3)*3+j/3] = true
+		}
+	}
+	return true
+}
+
+// LongestSubstringWithoutRepeatingCharacters LT3 Longest Substring without Repeating Characters
+// Time complexity O(n) we go over every character
+// Space complexity O(1) constant
+func LongestSubstringWithoutRepeatingCharacters(s string) int {
+	if len(s) == 0 {
+		return 0
+	}
+	var lastOccurred = make(map[byte]int)
+	start := 0
+	maxLength := 0
+	for i, v := range []byte(s) {
+		if lastI, ok := lastOccurred[v]; ok && lastI >= start {
+			start = lastI + 1
+		}
+		if i-start+1 > maxLength {
+			maxLength = i - start + 1
+		}
+		lastOccurred[v] = i
+	}
+	return maxLength
+}
+
+// LongestRepeatingCharacterReplacement LT424 Longest Repeating Character Replacement
+// Time complexity O(n) we go over every character
+// Space complexity O(1) constant
+func LongestRepeatingCharacterReplacement(s string, k int) int {
+	if len(s) == 0 {
+		return 0
+	}
+	var maxFrequency, start int
+	var freq [26]int
+	for end, v := range []byte(s) {
+		freq[v-'A']++
+		maxFrequency = max(maxFrequency, freq[v-'A'])
+		if end-start+1-maxFrequency > k {
+			freq[s[start]-'A']--
+			start++
+		}
+	}
+	return len(s) - start
+}
+
+// BagOfTokens LT948 Bag of Tokens
+// Time complexity O(n log n) sort
+// Space complexity O(1) constant
+func BagOfTokens(tokens []int, power int) int {
+	sort.Ints(tokens)
+	res, score := 0, 0
+	left, right := 0, len(tokens)-1
+	for left <= right {
+		if power >= tokens[left] {
+			power -= tokens[left]
+			left++
+			score++
+			res = max(res, score)
+		} else if score > 0 {
+			power -= tokens[right]
+			right--
+			score--
+		} else {
+			break
+		}
+	}
+	return res
+}
+
+// MinimumLengthOfString LT1750 Minimum Length of String After Deleting Similar
+// Time complexity O(n) we go over every character
+// Space complexity O(1) constant
+func MinimumLengthOfString(s string) int {
+	left, right := 0, len(s)-1
+	for left < right && s[left] == s[right] {
+		tmp := s[left]
+		for left <= right && s[left] == tmp {
+			left += 1
+		}
+		for left <= right && s[right] == tmp {
+			right -= 1
+		}
+
+	}
+	return right - left + 1
+}
+
+// EvenOddTree LT1609 Even odd tree
+// Time complexity O(n) we go over every node
+// Space complexity O(1) constant
+func EvenOddTree(root *easy.TreeNode) bool {
+	if root == nil {
+		return true
+	}
+	queue := []*easy.TreeNode{root}
+	for i := 0; i < len(queue); i++ {
+		node := queue[i]
+		if node.Left != nil {
+			if node.Left.Val%2 == 0 {
+				return false
+			}
+			queue = append(queue, node.Left)
+		}
+		if node.Right != nil {
+			if node.Right.Val%2 == 0 {
+				return false
+			}
+			queue = append(queue, node.Right)
+		}
+	}
+	for i := 1; i < len(queue); i += 2 {
+		node := queue[i]
+		if node.Left != nil {
+			if node.Left.Val%2 == 1 {
+				return false
+			}
+			queue = append(queue, node.Left)
+		}
+		if node.Right != nil {
+			if node.Right.Val%2 == 1 {
+				return false
+			}
+			queue = append(queue, node.Right)
 		}
 	}
 	return true
