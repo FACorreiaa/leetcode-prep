@@ -344,3 +344,29 @@ func MaxOddBinaryNumber(s string) string {
 	}
 	return res
 }
+
+// FindPivotInteger LT2385 Find Pivot Integer
+// Time complexity O(n) we go over every character
+// Space complexity O(1) constant
+func FindPivotInteger(n int) int {
+	if n == 1 {
+		return n
+	}
+	leftVal := 1
+	rightVal := n
+	sumLeft := leftVal
+	sumRight := rightVal
+	for leftVal < rightVal {
+		if sumLeft < rightVal {
+			leftVal++
+			sumLeft += leftVal
+		} else {
+			rightVal--
+			sumRight += rightVal
+		}
+		if sumLeft == sumRight && leftVal+1 == rightVal-1 {
+			return leftVal + 1
+		}
+	}
+	return -1
+}
